@@ -404,14 +404,18 @@ def montage_html(cx, C):
           <div class="reel__frame"><video controls playsinline preload="none" data-poster="{poster}" width="720" height="1280" aria-label="{e(title)}"><source src="{v}" type="video/mp4"></video></div>
           <figcaption class="reel__cap">{e(title)}</figcaption>
         </figure>'''
-        panels += (f'<div class="mtabs__panel" role="tabpanel" id="{tid}" aria-labelledby="{tid}-tab" tabindex="0"{"" if sel else " hidden"}>'
-                   f'<div class="reels">{cards}</div></div>')
+        if multi:
+            panels += (f'<div class="mtabs__panel" role="tabpanel" id="{tid}" aria-labelledby="{tid}-tab" tabindex="0"{"" if sel else " hidden"}>'
+                       f'<div class="reels">{cards}</div></div>')
+        else:
+            panels += f'<div class="mtabs__panel" id="{tid}"><div class="reels">{cards}</div></div>'
+    # Zakładki widać dopiero, gdy jest ich więcej niż jedna
+    tablist = f'<div class="mtabs__list" role="tablist" aria-label="{e(M["tabs_aria"])}">{tabs}</div>' if multi else ''
     return f'''<section class="section on-fog" id="montaz" aria-labelledby="montaz-t">
   <div class="wrap">
     <div class="head"><h2 id="montaz-t" class="display">{e(M['h'])}</h2><p>{e(M['p'])}</p></div>
     <div class="mtabs{' mtabs--multi' if multi else ''}">
-      <div class="mtabs__list" role="tablist" aria-label="{e(M['tabs_aria'])}">{tabs}</div>
-      {panels}
+      {tablist}{panels}
     </div>
   </div>
 </section>'''
