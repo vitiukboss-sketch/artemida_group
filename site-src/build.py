@@ -383,6 +383,12 @@ def cases_html(cx, C, as_h1=False, show_more=True, fog=False):
 </section>'''
 
 
+def media_ver(rel):
+    """Krótki hash pliku z static/: nowa wersja filmu = nowy adres, bez starego cache."""
+    with open(os.path.join(HERE, 'static', rel), 'rb') as f:
+        return hashlib.md5(f.read()).hexdigest()[:8]
+
+
 def montage_html(cx, C):
     M = C['montage']
     multi = len(M['tabs']) > 1
@@ -393,9 +399,9 @@ def montage_html(cx, C):
                  f'aria-selected="{"true" if sel else "false"}" tabindex="{0 if sel else -1}">{e(t["label"])}</button>')
         cards = ''
         for name, title in t['items']:
-            v, poster = cx.asset(f'media/montaz/{name}.mp4'), cx.asset(f'media/montaz/{name}.jpg')
+            v, poster = (cx.asset(f'media/montaz/{name}.{x}') + '?v=' + media_ver(f'media/montaz/{name}.{x}') for x in ('mp4', 'jpg'))
             cards += f'''<figure class="reel">
-          <div class="reel__frame"><video controls playsinline preload="none" poster="{poster}" width="720" height="1280" aria-label="{e(title)}"><source src="{v}" type="video/mp4"></video></div>
+          <div class="reel__frame"><video controls playsinline preload="none" data-poster="{poster}" width="720" height="1280" aria-label="{e(title)}"><source src="{v}" type="video/mp4"></video></div>
           <figcaption class="reel__cap">{e(title)}</figcaption>
         </figure>'''
         panels += (f'<div class="mtabs__panel" role="tabpanel" id="{tid}" aria-labelledby="{tid}-tab" tabindex="0"{"" if sel else " hidden"}>'

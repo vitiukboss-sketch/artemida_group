@@ -448,6 +448,9 @@ C['montage'] = {
             ('montaz-02', 'Scripted sketch'),
             ('montaz-03', 'Motion design'),
             ('montaz-04', 'Expert on camera'),
+            ('montaz-05', 'Car video'),
+            ('montaz-06', 'Car vlog to camera'),
+            ('montaz-07', 'Animated captions'),
         ]},
     ],
 }

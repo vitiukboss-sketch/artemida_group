@@ -448,6 +448,9 @@ C['montage'] = {
             ('montaz-02', 'Scenka fabularna'),
             ('montaz-03', 'Motion design'),
             ('montaz-04', 'Ekspert przed kamerą'),
+            ('montaz-05', 'Film motoryzacyjny'),
+            ('montaz-06', 'Vlog motoryzacyjny'),
+            ('montaz-07', 'Wideo z animowanymi napisami'),
         ]},
     ],
 }

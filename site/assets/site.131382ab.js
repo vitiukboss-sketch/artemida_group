@@ -205,6 +205,15 @@ const PIXEL_ID = '';
         e.preventDefault(); show(tabs[(j + tabs.length) % tabs.length], true);
       });
     });
+    /* Plakaty ładują się dopiero przy przewinięciu, filmy poza ekranem pauzują */
+    const vids = [...box.querySelectorAll('video')];
+    if ('IntersectionObserver' in window) {
+      const near = new IntersectionObserver(es => es.forEach(x => {
+        if (x.isIntersecting && x.target.dataset.poster) { x.target.poster = x.target.dataset.poster; delete x.target.dataset.poster; near.unobserve(x.target); }
+      }), { rootMargin: '600px' });
+      const off = new IntersectionObserver(es => es.forEach(x => { if (!x.isIntersecting) x.target.pause(); }), { threshold: 0.2 });
+      vids.forEach(v => { near.observe(v); off.observe(v); });
+    } else vids.forEach(v => { if (v.dataset.poster) v.poster = v.dataset.poster; });
     box.addEventListener('play', e => {
       box.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); });
     }, true);
