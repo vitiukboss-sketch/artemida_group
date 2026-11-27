@@ -445,12 +445,12 @@ C['montage'] = {
     'tabs': [
         {'id': 'pionowe', 'label': 'Vertical edits', 'items': [
             ('montaz-01', 'Residential development promo'),
-            ('montaz-02', 'Scripted sketch'),
             ('montaz-03', 'Motion design'),
             ('montaz-04', 'Expert on camera'),
             ('montaz-05', 'Expert on camera'),
             ('montaz-06', 'Expert on camera'),
             ('montaz-07', 'Expert on camera'),
+            ('montaz-02', 'Scripted sketch'),
         ]},
     ],
 }

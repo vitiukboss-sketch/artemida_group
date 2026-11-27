@@ -445,12 +445,12 @@ C['montage'] = {
     'tabs': [
         {'id': 'pionowe', 'label': 'Rolki pionowe', 'items': [
             ('montaz-01', 'Promo osiedla mieszkaniowego'),
-            ('montaz-02', 'Scenka fabularna'),
             ('montaz-03', 'Motion design'),
             ('montaz-04', 'Ekspert przed kamerą'),
             ('montaz-05', 'Ekspert przed kamerą'),
             ('montaz-06', 'Ekspert przed kamerą'),
             ('montaz-07', 'Ekspert przed kamerą'),
+            ('montaz-02', 'Scenka fabularna'),
         ]},
     ],
 }
