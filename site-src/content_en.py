@@ -450,7 +450,7 @@ C['montage'] = {
             ('montaz-04', 'Expert on camera'),
             ('montaz-05', 'Expert on camera'),
             ('montaz-06', 'Expert on camera'),
-            ('montaz-07', 'Animated captions'),
+            ('montaz-07', 'Expert on camera'),
         ]},
     ],
 }
