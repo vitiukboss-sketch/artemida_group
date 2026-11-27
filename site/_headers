@@ -19,3 +19,9 @@
 
 /media/*
   Cache-Control: public, max-age=604800
+
+https://artemida-group.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.artemida-group.pages.dev/*
+  X-Robots-Tag: noindex

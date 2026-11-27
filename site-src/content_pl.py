@@ -400,9 +400,9 @@ C = {
         'related': ['web', 'meta', 'google'],
     },
     'portfolio': {
-        'title': 'Portfolio: kampanie TikTok i wideo reklamowe | Artemida Group',
-        'desc': 'Wybrane realizacje Artemida Group: 2 mln i 4,2 mln wyświetleń na TikToku dzięki seriom wideo i kampaniom wzrostowym.',
-        'og': 'Realizacje', 'crumb': 'Portfolio', 'h1': 'Realizacje',
+        'title': 'Portfolio: kampanie TikTok i montaż wideo | Artemida Group',
+        'desc': 'Wybrane realizacje Artemida Group: 2 mln i 4,2 mln wyświetleń na TikToku oraz przykłady montażu pionowych filmów do Reels, TikToka i Shorts.',
+        'og': 'Realizacje', 'crumb': 'Portfolio', 'h1': 'Realizacje i montaż wideo',
         'lead': 'Wybrane kampanie i serie wideo dla marek, z którymi pracowaliśmy.',
     },
     'pricing': {
@@ -441,7 +441,7 @@ C = {
 C['montage'] = {
     'h': 'Montaż',
     'p': 'Wybrane materiały, które zmontowaliśmy. Pionowe formaty do Reels, TikToka i Shorts.',
-    'tabs_aria': 'Kategorie montażu', 'play': 'Odtwórz film',
+    'tabs_aria': 'Kategorie montażu', 'play': 'Odtwórz film', 'see': 'Zobacz przykłady montażu', 'video_date': '2026-11-27',
     'tabs': [
         {'id': 'pionowe', 'label': 'Rolki pionowe', 'items': [
             ('montaz-01', 'Promo osiedla mieszkaniowego'),

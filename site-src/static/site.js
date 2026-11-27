@@ -184,6 +184,16 @@ const PIXEL_ID = '';
     });
   }
 
+  /* Nagłówki: jeśli najdłuższe słowo nie mieści się w kolumnie, zmniejsz czcionkę zamiast dzielić wyraz */
+  const fit = () => document.querySelectorAll('h1,h2.display').forEach(h => {
+    h.style.fontSize = '';
+    let fs = parseFloat(getComputedStyle(h).fontSize), n = 0;
+    while (h.scrollWidth > h.clientWidth + 1 && fs > 18 && n++ < 30) h.style.fontSize = (fs *= .95) + 'px';
+  });
+  fit();
+  if (document.fonts) document.fonts.ready.then(fit);
+  let fitT; addEventListener('resize', () => { clearTimeout(fitT); fitT = setTimeout(fit, 120); });
+
   /* Montaż: zakładki (ARIA tabs) i tylko jeden film naraz */
   document.querySelectorAll('.mtabs').forEach(box => {
     const tabs = [...box.querySelectorAll('[role=tab]')];

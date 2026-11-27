@@ -389,6 +389,37 @@ def media_ver(rel):
         return hashlib.md5(f.read()).hexdigest()[:8]
 
 
+def mp4_seconds(rel):
+    """Długość filmu z atomu mvhd (bez ffprobe)."""
+    import struct
+    b = open(os.path.join(HERE, 'static', rel), 'rb').read()
+    i = b.find(b'mvhd')
+    v = b[i + 4]
+    if v == 1:
+        ts, du = struct.unpack('>IQ', b[i + 24:i + 36])
+    else:
+        ts, du = struct.unpack('>II', b[i + 16:i + 24])
+    return du / ts
+
+
+def montage_ld(cx, C):
+    M = C['montage']
+    vids, n = [], 0
+    for t in M['tabs']:
+        for name, title in t['items']:
+            n += 1
+            mp4, jpg = f'media/montaz/{name}.mp4', f'media/montaz/{name}.jpg'
+            sec = round(mp4_seconds(mp4))
+            vids.append({'@type': 'ListItem', 'position': n, 'item': {
+                '@type': 'VideoObject', 'name': f"{M['h']}: {title} ({n})",
+                'description': f"{title}. {t['label']}. {M['p']}",
+                'thumbnailUrl': f'{BASE}/{jpg}', 'contentUrl': f'{BASE}/{mp4}',
+                'uploadDate': M['video_date'], 'duration': f'PT{sec // 60}M{sec % 60}S',
+                'width': 720, 'height': 1280, 'inLanguage': C['lang'],
+                'publisher': {'@id': BASE + '/#firma'}}})
+    return {'@type': 'ItemList', '@id': absurl('portfolio', cx.lang) + '#montaz', 'name': M['h'], 'itemListElement': vids}
+
+
 def montage_html(cx, C):
     M = C['montage']
     multi = len(M['tabs']) > 1
@@ -670,7 +701,8 @@ def build_production(cx, C):
     P = C['pages']['production']
     fm = ''.join(f'<div class="format format--{c}">{e(l)}</div>' for c, l in [('169', '16:9'), ('11', '1:1'), ('916', '9:16')])
     body = phero(cx, C, ['services', 'production'], P['h1'], P['lead'], extra=f'<div class="formats" aria-hidden="true">{fm}</div>')
-    body += items_html(P['what_h'], P.get('what_p'), P['what'], sid='what')
+    body += items_html(P['what_h'], P.get('what_p'), P['what'], sid='what').replace(
+        '</div>\n  </div>\n</section>', f'</div>\n    <p class="more"><a class="link" href="{cx.href("portfolio", frag="#montaz")}">{e(C["montage"]["see"])}</a></p>\n  </div>\n</section>', 1)
     body += items_html(P['why_h'], P.get('why_p'), P['why'], dark=True, sid='why')
     body += cases_html(cx, C, fog=True)
     body += pricebox_html(cx, C, P['price'], P['price_text'], quiet=True)
@@ -686,7 +718,8 @@ def build_portfolio(cx, C):
     P = C['pages']['portfolio']
     body = phero(cx, C, ['portfolio'], P['h1'], P['lead'], ctas=False) + cases_html(cx, C, show_more=False) + \
         montage_html(cx, C) + related_html(cx, C, ['tiktok', 'production', 'meta']) + contact_html(cx, C)
-    graph = [org_node(C), website_node(), webpage_node(cx, C, P, 'CollectionPage'), crumbs_ld(C, ['portfolio'], cx.lang)]
+    graph = [org_node(C), website_node(), webpage_node(cx, C, P, 'CollectionPage'), crumbs_ld(C, ['portfolio'], cx.lang),
+             montage_ld(cx, C)]
     return page(cx, C, P['title'], P['desc'], body, graph, og_title=P['og'])
 
 
@@ -784,6 +817,26 @@ def write(rel, text):
         f.write(text)
 
 
+LASTMOD = {}
+
+
+def stable_lastmod():
+    """lastmod zmienia się tylko, gdy zmieniła się treść strony (bez hashy CSS/JS), a nie przy każdym buildzie."""
+    f = os.path.join(HERE, 'lastmod.json')
+    old = json.load(open(f, encoding='utf-8')) if os.path.exists(f) else {}
+    new = {}
+    for k in ROUTES:
+        for l in ORDER:
+            rel = outfile(k, l)
+            txt = open(os.path.join(OUT, rel), encoding='utf-8').read()
+            txt = re.sub(r'/assets/site\.[0-9a-f]+\.(css|js)', '', txt)
+            h = hashlib.md5(txt.encode()).hexdigest()
+            prev = old.get(rel, {})
+            new[rel] = {'hash': h, 'date': prev['date'] if prev.get('hash') == h else TODAY}
+            LASTMOD[rel] = new[rel]['date']
+    json.dump(new, open(f, 'w', encoding='utf-8'), indent=1, sort_keys=True)
+
+
 def sitemap():
     x = ['<?xml version="1.0" encoding="UTF-8"?>',
          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
@@ -791,7 +844,7 @@ def sitemap():
         for l in ORDER:
             x.append('  <url>')
             x.append(f'    <loc>{absurl(k, l)}</loc>')
-            x.append(f'    <lastmod>{TODAY}</lastmod>')
+            x.append(f'    <lastmod>{LASTMOD.get(outfile(k, l), TODAY)}</lastmod>')
             for l2 in ORDER:
                 x.append(f'    <xhtml:link rel="alternate" hreflang="{l2}" href="{absurl(k, l2)}"/>')
             x.append(f'    <xhtml:link rel="alternate" hreflang="x-default" href="{absurl(k, "pl")}"/>')
@@ -829,6 +882,7 @@ def main():
         cx = Ctx('404', l); cx.key = '404'; cx.has_form = False
         write(cx.file, build_404(cx, C))
     if MODE == 'dist':
+        stable_lastmod()
         write('sitemap.xml', sitemap())
         write('robots.txt', f'User-agent: *\nAllow: /\nDisallow: /api/\n\nSitemap: {BASE}/sitemap.xml\n')
         write('_headers', open(os.path.join(HERE, 'static', '_headers'), encoding='utf-8').read())

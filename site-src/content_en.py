@@ -400,9 +400,9 @@ C = {
         'related': ['web', 'meta', 'google'],
     },
     'portfolio': {
-        'title': 'Portfolio: TikTok Campaigns & Video Ads | Artemida Group',
-        'desc': 'Selected work by Artemida Group: 2M and 4.2M views on TikTok from short-video series and growth campaigns for an ice cream brand and an exchange office.',
-        'og': 'Our work', 'crumb': 'Portfolio', 'h1': 'Our work',
+        'title': 'Portfolio: TikTok Campaigns & Video Editing | Artemida Group',
+        'desc': 'Selected work by Artemida Group: 2M and 4.2M views on TikTok, plus vertical video editing samples for Reels, TikTok and Shorts.',
+        'og': 'Our work', 'crumb': 'Portfolio', 'h1': 'Our work and video editing',
         'lead': 'Selected campaigns and video series for brands we have worked with.',
     },
     'pricing': {
@@ -441,7 +441,7 @@ C = {
 C['montage'] = {
     'h': 'Video editing',
     'p': 'Selected videos we edited. Vertical formats for Reels, TikTok and Shorts.',
-    'tabs_aria': 'Editing categories', 'play': 'Play video',
+    'tabs_aria': 'Editing categories', 'play': 'Play video', 'see': 'See video editing samples', 'video_date': '2026-11-27',
     'tabs': [
         {'id': 'pionowe', 'label': 'Vertical edits', 'items': [
             ('montaz-01', 'Residential development promo'),
