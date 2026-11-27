@@ -152,3 +152,7 @@ site/**/*.woff2 -filter -diff -merge binary
 site-src/**/*.woff2 -filter -diff -merge binary
 site/**/*.ico -filter -diff -merge binary
 site-src/**/*.ico -filter -diff -merge binary
+site/**/*.mp4 -filter -diff -merge binary
+site-src/**/*.mp4 -filter -diff -merge binary
+site/**/*.jpg -filter -diff -merge binary
+site-src/**/*.jpg -filter -diff -merge binary

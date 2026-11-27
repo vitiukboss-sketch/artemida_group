@@ -437,3 +437,17 @@ C = {
     },
 },
 }
+
+C['montage'] = {
+    'h': 'Video editing',
+    'p': 'Selected videos we edited. Vertical formats for Reels, TikTok and Shorts.',
+    'tabs_aria': 'Editing categories', 'play': 'Play video',
+    'tabs': [
+        {'id': 'pionowe', 'label': 'Vertical edits', 'items': [
+            ('montaz-01', 'Residential development promo'),
+            ('montaz-02', 'Scripted sketch'),
+            ('montaz-03', 'Motion design'),
+            ('montaz-04', 'Expert on camera'),
+        ]},
+    ],
+}

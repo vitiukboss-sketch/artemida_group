@@ -184,6 +184,32 @@ const PIXEL_ID = '';
     });
   }
 
+  /* Montaż: zakładki (ARIA tabs) i tylko jeden film naraz */
+  document.querySelectorAll('.mtabs').forEach(box => {
+    const tabs = [...box.querySelectorAll('[role=tab]')];
+    const show = (t, focus) => {
+      tabs.forEach(x => {
+        const on = x === t;
+        x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1;
+        const p = document.getElementById(x.getAttribute('aria-controls'));
+        p.hidden = !on;
+        if (!on) p.querySelectorAll('video').forEach(v => v.pause());
+      });
+      if (focus) t.focus();
+    };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => show(t));
+      t.addEventListener('keydown', e => {
+        const j = { ArrowRight: i + 1, ArrowLeft: i - 1, Home: 0, End: tabs.length - 1 }[e.key];
+        if (j === undefined) return;
+        e.preventDefault(); show(tabs[(j + tabs.length) % tabs.length], true);
+      });
+    });
+    box.addEventListener('play', e => {
+      box.querySelectorAll('video').forEach(v => { if (v !== e.target) v.pause(); });
+    }, true);
+  });
+
   /* Księżyc nad Katowicami: faza na dziś */
   const lit = document.getElementById('moon-lit'), txt = document.getElementById('moon-text');
   if (lit && txt) {

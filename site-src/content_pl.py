@@ -437,3 +437,17 @@ C = {
     },
 },
 }
+
+C['montage'] = {
+    'h': 'Montaż',
+    'p': 'Wybrane materiały, które zmontowaliśmy. Pionowe formaty do Reels, TikToka i Shorts.',
+    'tabs_aria': 'Kategorie montażu', 'play': 'Odtwórz film',
+    'tabs': [
+        {'id': 'pionowe', 'label': 'Rolki pionowe', 'items': [
+            ('montaz-01', 'Promo osiedla mieszkaniowego'),
+            ('montaz-02', 'Scenka fabularna'),
+            ('montaz-03', 'Motion design'),
+            ('montaz-04', 'Ekspert przed kamerą'),
+        ]},
+    ],
+}

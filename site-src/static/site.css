@@ -349,3 +349,17 @@ fieldset.field{border:0;margin:0;padding:0;min-width:0}
 .consent__btns{display:flex;flex-wrap:wrap;gap:10px}
 .consent .btn{padding:.8em 1.2em;font-size:.9375rem}
 @media (max-width:560px){.consent{left:10px;right:10px;bottom:10px;padding:16px 16px 14px;border-radius:14px}.consent p{font-size:.875rem;margin-bottom:10px}.consent__opts{margin-bottom:12px}.consent__btns{display:grid;grid-template-columns:1fr 1fr;gap:8px}.consent .btn{padding:.7em .6em;font-size:.875rem}}
+
+/* Montaż: zakładki z pionowymi filmami */
+.mtabs__list{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:clamp(28px,4vw,48px)}
+.mtabs__tab{font:inherit;font-weight:560;font-size:1rem;line-height:1;padding:.85em 1.4em;border-radius:999px;border:1.5px solid var(--pine);background:transparent;color:var(--pine);cursor:pointer;transition:background-color .2s,color .2s}
+.mtabs__tab:hover{background:color-mix(in srgb,var(--pine) 8%,transparent)}
+.mtabs__tab[aria-selected="true"]{background:var(--pine);color:var(--moon)}
+.mtabs__tab:focus-visible,.mtabs__panel:focus-visible{outline:2px solid var(--blaze);outline-offset:3px}
+.reels{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.reel{margin:0;min-width:0}
+.reel__frame{position:relative;aspect-ratio:9 / 16;border-radius:18px;overflow:hidden;background:var(--pine-deep)}
+.reel__frame video{display:block;width:100%;height:100%;object-fit:cover;background:var(--pine-deep)}
+.reel__cap{margin-top:12px;font-weight:560;color:var(--moss);font-size:var(--t-sm)}
+@media (max-width:980px){.reels{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:380px){.reels{gap:12px}.reel__frame{border-radius:12px}}

@@ -383,6 +383,34 @@ def cases_html(cx, C, as_h1=False, show_more=True, fog=False):
 </section>'''
 
 
+def montage_html(cx, C):
+    M = C['montage']
+    multi = len(M['tabs']) > 1
+    tabs, panels = '', ''
+    for i, t in enumerate(M['tabs']):
+        tid, sel = f"mt-{t['id']}", i == 0
+        tabs += (f'<button type="button" role="tab" class="mtabs__tab" id="{tid}-tab" aria-controls="{tid}" '
+                 f'aria-selected="{"true" if sel else "false"}" tabindex="{0 if sel else -1}">{e(t["label"])}</button>')
+        cards = ''
+        for name, title in t['items']:
+            v, poster = cx.asset(f'media/montaz/{name}.mp4'), cx.asset(f'media/montaz/{name}.jpg')
+            cards += f'''<figure class="reel">
+          <div class="reel__frame"><video controls playsinline preload="none" poster="{poster}" width="720" height="1280" aria-label="{e(title)}"><source src="{v}" type="video/mp4"></video></div>
+          <figcaption class="reel__cap">{e(title)}</figcaption>
+        </figure>'''
+        panels += (f'<div class="mtabs__panel" role="tabpanel" id="{tid}" aria-labelledby="{tid}-tab" tabindex="0"{"" if sel else " hidden"}>'
+                   f'<div class="reels">{cards}</div></div>')
+    return f'''<section class="section on-fog" id="montaz" aria-labelledby="montaz-t">
+  <div class="wrap">
+    <div class="head"><h2 id="montaz-t" class="display">{e(M['h'])}</h2><p>{e(M['p'])}</p></div>
+    <div class="mtabs{' mtabs--multi' if multi else ''}">
+      <div class="mtabs__list" role="tablist" aria-label="{e(M['tabs_aria'])}">{tabs}</div>
+      {panels}
+    </div>
+  </div>
+</section>'''
+
+
 def groups_html(cx, C, long=False, h=None, p=None, sid='services'):
     G = C['groups']
     cols = ''
@@ -647,7 +675,7 @@ def build_production(cx, C):
 def build_portfolio(cx, C):
     P = C['pages']['portfolio']
     body = phero(cx, C, ['portfolio'], P['h1'], P['lead'], ctas=False) + cases_html(cx, C, show_more=False) + \
-        related_html(cx, C, ['tiktok', 'production', 'meta']) + contact_html(cx, C)
+        montage_html(cx, C) + related_html(cx, C, ['tiktok', 'production', 'meta']) + contact_html(cx, C)
     graph = [org_node(C), website_node(), webpage_node(cx, C, P, 'CollectionPage'), crumbs_ld(C, ['portfolio'], cx.lang)]
     return page(cx, C, P['title'], P['desc'], body, graph, og_title=P['og'])
 
@@ -776,7 +804,7 @@ def main():
         name = f'assets/site.{h}.{kind}'
         write(name, src)
         ASSETS[kind] = name
-    for d in ['fonts']:
+    for d in ['fonts', 'media']:
         shutil.copytree(os.path.join(HERE, 'static', d), os.path.join(OUT, d))
     for f in ['favicon.svg', 'favicon.ico', 'apple-touch-icon.png', 'icon-192.png', 'site.webmanifest']:
         shutil.copy(os.path.join(HERE, 'static', f), OUT)
